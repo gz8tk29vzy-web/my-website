@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CHANGE 1: Change the title below to whatever you like -->
+    <title>Discover Kyrgyzstan - Land of Heavenly Mountains</title>
+    
+    <style>
+        /* CSS: This controls the colors, fonts, and layout */
+        :root {
+            /* CHANGE 2: Change this color code (e.g., #e63946 for red, #2a9d8f for green, #1d3557 for blue) */
+            --main-color: #2a9d8f;
+            --accent-color: #e9c46a;
+            --dark-text: #264653;
+            --light-bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-text), var(--main-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: var(--main-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--dark-text);
+        }
+
+        button {
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--dark-text);
+        }
+
+        .fun-fact-box {
+            background-color: white;
+            padding: 20px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 5px;
+            margin: 30px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .quiz-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--dark-text);
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Discover Kyrgyzstan</h1>
+        <!-- CHANGE 3: Rewrite this sentence in your own words -->
+        <p>Welcome to the heart of Central Asia—home to breathtaking mountains, alpine lakes, and warm nomadic hospitality.</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Top Places to Visit</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🌊 Issyk-Kul Lake</h3>
+                    <p>Known as the "Pearl of Central Asia," Issyk-Kul is one of the largest alpine lakes in the world. It never freezes, even in winter!</p>
+                </div>
+                <div class="card">
+                    <h3>⛰️ Ala-Archa National Park</h3>
+                    <p>Just a short drive from Bishkek, this park offers amazing hiking trails, rushing rivers, and snow-capped peaks.</p>
+                </div>
+                <div class="card">
+                    <h3>🐎 Song-Kul Lake</h3>
+                    <p>Located high in the mountains at over 3,000 meters, you can sleep in traditional yurts and ride horses across wide green meadows.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fun-fact-box">
+            <h2>Did You Know?</h2>
+            <p id="fact-text">Click the button below to learn a cool fact about Kyrgyzstan!</p>
+            <button onclick="showRandomFact()">Show a Fun Fact</button>
+        </section>
+
+        <section class="quiz-box">
+            <h2>Quick Quiz</h2>
+            <p><strong>Question:</strong> What is the capital city of Kyrgyzstan?</p>
+            <button onclick="checkAnswer('wrong')">Almaty</button>
+            <button onclick="checkAnswer('correct')">Bishkek</button>
+            <button onclick="checkAnswer('wrong')">Osh</button>
+            <p id="quiz-result" style="font-weight: bold; margin-top: 15px;"></p>
+        </section>
+    </div>
+
+    <footer>
+        <p>Created by [Your Name or GitHub Username] | 2026</p>
+    </footer>
+
+    <script>
+        // JavaScript: This makes the website interactive
+
+        // A list of fun facts about Kyrgyzstan
+        const facts = [
+            "About 94% of Kyrgyzstan is covered by mountains!",
+            "Kyrgyzstan is home to the world's largest walnut forest in Arslanbob.",
+            "The traditional Kyrgyz hat is called a 'Kalpak' and is made of white felt.",
+            "The Epic of Manas is one of the longest epic poems in the world.",
+            "The snow leopard is a sacred symbol and lives high in the Kyrgyz mountains."
+        ];
+
+        // This function picks a random fact and displays it
+        function showRandomFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            document.getElementById("fact-text").textContent = facts[randomIndex];
+        }
+
+        // This function checks the quiz answer
+        function checkAnswer(status) {
+            const resultElement = document.getElementById("quiz-result");
+            if (status === 'correct') {
+                resultElement.textContent = "Correct! Bishkek is the capital and largest city of Kyrgyzstan.";
+                resultElement.style.color = "green";
+            } else {
+                resultElement.textContent = "Not quite! Try again.";
+                resultElement.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
